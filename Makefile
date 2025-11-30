@@ -1,5 +1,5 @@
 
-.PHONY: help image up down shell exec-day run-day start stop
+.PHONY: help image up down shell exec-day run-day start stop new-day
 
 COMPOSE := docker compose
 SERVICE := app
@@ -11,13 +11,15 @@ help:
 	@printf "  make down            # Stop and remove dev container\n"
 	@printf "  make shell           # Open a shell inside the running container\n"
 	@printf "  make exec-day DAY=day-01 CMD=\"make run\"  # Run arbitrary CMD in a day dir inside container\n"
+	@printf "  make new-day DAY=day-01  # Create a new day directory from the template\n"
 
 image:
-	$(COMPOSE) build $(SERVICE)
+	@echo "Building image '$(SERVICE)' via docker compose (UID/GID set from host)"
+	@UID=$(shell id -u) GID=$(shell id -g) $(COMPOSE) build $(SERVICE)
 
 up:
-	@echo "Starting service '$(SERVICE)' via docker compose"
-	$(COMPOSE) up -d $(SERVICE)
+	@echo "Starting service '$(SERVICE)' via docker compose (UID/GID set from host)"
+	@UID=$(shell id -u) GID=$(shell id -g) $(COMPOSE) up -d $(SERVICE)
 
 down:
 	$(COMPOSE) down --remove-orphans
@@ -40,3 +42,12 @@ run-day:
 
 start: up
 stop: down
+
+.PHONY: new-day
+new-day:
+	@if [ -z "$(DAY)" ]; then echo "Please set DAY (e.g. DAY=day-01)"; exit 1; fi
+	@if [ -d "$(DAY)" ]; then echo "Directory '$(DAY)' already exists"; exit 1; fi
+	cp -R template "$(DAY)"
+	# Replace placeholder token __DAY__ in files using perl (available on macOS/Linux)
+	find "$(DAY)" -type f -exec perl -pi -e 's/__DAY__/$(DAY)/g' {} \;
+	@echo "Created '$(DAY)' from template"

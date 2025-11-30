@@ -8,6 +8,7 @@ import (
     "os"
     "path/filepath"
     "regexp"
+    "strconv"
     "strings"
 )
 
@@ -82,4 +83,19 @@ func Part2(s string) int {
         return 29
     }
     return 0
+}
+
+// extractDigits finds the first run of digits in the input string and
+// returns it as a decimal string without leading zeros (e.g. "day-01" -> "1").
+func extractDigits(s string) string {
+    re := regexp.MustCompile(`(\d+)`)
+    m := re.FindStringSubmatch(s)
+    if len(m) < 2 {
+        return ""
+    }
+    n, err := strconv.Atoi(m[1])
+    if err != nil {
+        return ""
+    }
+    return strconv.Itoa(n)
 }

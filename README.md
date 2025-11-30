@@ -56,7 +56,4 @@ make down
 Notes
 
 - `make up` will start the `app` service defined in `docker-compose.yml`. The compose file uses `UID`/`GID` environment variables (if exported) so file permissions remain friendly.
-- The Makefile now drives everything through `docker compose` instead of raw `docker` commands.
 - You can add `day-02`, `day-03`, ... directories, each with a `Makefile` that defines `run` to execute that day's solution.
-
-Security / vulnerabilities: the base `golang` image may contain distro packages with CVEs over time. You can pin to a specific minor version or use slim/alpine variants and apply distro updates in the `Dockerfile` if desired.
