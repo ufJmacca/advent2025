@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    env_file:
+      - .env
+    # Use host UID/GID if provided via environment, otherwise fall back to 1000
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - INPUT_URL=${INPUT_URL}
+      - SESSION_COOKIE=${SESSION_COOKIE}
+    entrypoint: ["/bin/bash", "-c", "tail -f /dev/null"]
+    tty: true

@@ -1,0 +1,8 @@
+# Ignore common cruft
+.git
+.gitignore
+bin
+*.exe
+*.out
+vendor
+node_modules
