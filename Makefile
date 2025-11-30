@@ -40,12 +40,3 @@ run-day:
 
 start: up
 stop: down
-
-.PHONY: new-day
-new-day:
-	@if [ -z "$(DAY)" ]; then echo "Please set DAY (e.g. DAY=day-01)"; exit 1; fi
-	@if [ -d "$(DAY)" ]; then echo "Directory '$(DAY)' already exists"; exit 1; fi
-	cp -R template "$(DAY)"
-	# Replace placeholder token __DAY__ in files (uses perl for cross-platform in-place replace)
-	find "$(DAY)" -type f -exec perl -pi -e 's/__DAY__/$(DAY)/g' {} \;
-	@echo "Created '$(DAY)' from template"
